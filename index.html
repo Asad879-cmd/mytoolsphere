@@ -60,14 +60,14 @@ const tools=[
 let currentTool=null;
 const $=id=>document.getElementById(id);
 function render(){
- $("categoryList").innerHTML=categories.map(c=><a class="category" href="#tools" onclick="filterCategory('${c.name}')"><div class="emoji">${c.emoji}</div><h3>${c.name}</h3><p>${c.desc}</p></a>).join("");
- $("filters").innerHTML=<button class="active" onclick="filterCategory('All',this)">All Tools</button>+categories.map(c=><button onclick="filterCategory('${c.name}',this)">${c.name}</button>).join("");
- $("toolList").innerHTML=tools.map(t=><div class="tool" data-category="${t[2]}" data-search="${(t[1]+' '+t[2]+' '+t[3]).toLowerCase()}"><h3>${t[1]}</h3><p>${t[3]}</p><button onclick="openTool('${t[0]}')">Open Tool</button></div>).join("");
+ $("categoryList").innerHTML=categories.map(c=>`<a class="category" href="#tools" onclick="filterCategory('${c.name}')"><div class="emoji">${c.emoji}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join("");
+ $("filters").innerHTML=`<button class="active" onclick="filterCategory('All',this)">All Tools</button>`+categories.map(c=>`<button onclick="filterCategory('${c.name}',this)">${c.name}</button>`).join("");
+ $("toolList").innerHTML=tools.map(t=>`<div class="tool" data-category="${t[2]}" data-search="${(t[1]+' '+t[2]+' '+t[3]).toLowerCase()}"><h3>${t[1]}</h3><p>${t[3]}</p><button onclick="openTool('${t[0]}')">Open Tool</button></div>`).join("");
 }
 function filterCategory(cat,btn){document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");document.querySelectorAll(".tool").forEach(x=>x.style.display=(cat==="All"||x.dataset.category===cat)?"block":"none");$("searchInput").value="";$("noResults").style.display="none";$("tools").scrollIntoView({behavior:"smooth"});}
 function searchTools(){const q=$("searchInput").value.trim().toLowerCase();let n=0;document.querySelectorAll(".tool").forEach(x=>{const ok=x.dataset.search.includes(q);x.style.display=ok?"block":"none";if(ok)n++;});$("noResults").style.display=n?"none":"block";$("tools").scrollIntoView({behavior:"smooth"});}
-function field(label,id,placeholder="",type="text"){return <div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}"></div>;}
-function area(label="Text",id="inputText",placeholder="Enter text here..."){return <div class="field"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder}"></textarea></div>;}
+function field(label,id,placeholder="",type="text"){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}"></div>`;}
+function area(label="Text",id="inputText",placeholder="Enter text here..."){return `<div class="field"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder}"></textarea></div>`;}
 function openTool(id){
  currentTool=tools.find(t=>t[0]===id);$("modalTitle").textContent=currentTool[1];$("toolResult").textContent="Your result will appear here.";let b="";
  if(["word","char","case","remove-space","reverse","sort-lines","unique-lines","slug","json-format","json-minify","base64-encode","base64-decode","url-encode","url-decode","html-escape","keyword-density","robots","meta-tags","title-check","meta-check","text-pdf"].includes(id))b=area("Text");
@@ -78,15 +78,15 @@ function openTool(id){
  if(id==="bmi")b=field("Weight (kg)","num1","70","number")+field("Height (cm)","num2","175","number");
  if(["discount","tip","loan","gst"].includes(id))b=field("Amount","num1","1000","number")+field(id==="loan"?"Annual interest rate (%)":"Percentage","num2","10","number")+field(id==="loan"?"Term (years)":"People (tip only)","num3","1","number");
  if(id==="date-diff")b=field("Start date","date1","","date")+field("End date","date2","","date");
- if(["length","weight","temperature","data","speed","time"].includes(id))b=field("Value","num1","1","number")+<div class="field"><label>From</label><select id="fromUnit"></select></div><div class="field"><label>To</label><select id="toUnit"></select></div>;
+ if(["length","weight","temperature","data","speed","time"].includes(id))b=field("Value","num1","1","number")+`<div class="field"><label>From</label><select id="fromUnit"></select></div><div class="field"><label>To</label><select id="toUnit"></select></div>`;
  if(id==="uuid")b=field("Number of UUIDs","num1","1","number");
  if(id==="pdf-guide")b="<p>Use a trusted PDF editor. Choose Merge/Combine to join files or Split/Extract to separate pages. Avoid uploading confidential documents to unknown sites.</p>";
  if(["resize-image","compress-image","png-jpg","jpg-png","grayscale","rotate-image","flip-image","image-info","image-pdf","pdf-info","open-pdf"].includes(id))b='<div class="field"><label>Select a file</label><input id="fileInput" type="file" accept="'+(id.includes("pdf")||id==="open-pdf"?"application/pdf":"image/*")+'"></div>';
- $("toolBody").innerHTML=b+<div class="actions"><button class="primary" onclick="runTool()">Run Tool</button></div>;
+ $("toolBody").innerHTML=b+`<div class="actions"><button class="primary" onclick="runTool()">Run Tool</button></div>`;
  if(["length","weight","temperature","data","speed","time"].includes(id))setupUnits(id);
  $("toolModal").style.display="block";
 }
-function setupUnits(id){const m={length:["meter","kilometer","centimeter","mile","foot","inch"],weight:["kilogram","gram","pound","ounce"],temperature:["Celsius","Fahrenheit","Kelvin"],data:["byte","KB","MB","GB"],speed:["km/h","mph","m/s"],time:["second","minute","hour","day"]};["fromUnit","toUnit"].forEach(s=>$(s).innerHTML=m[id].map(x=><option>${x}</option>).join(""));if($("toUnit").options.length>1)$("toUnit").selectedIndex=1;}
+function setupUnits(id){const m={length:["meter","kilometer","centimeter","mile","foot","inch"],weight:["kilogram","gram","pound","ounce"],temperature:["Celsius","Fahrenheit","Kelvin"],data:["byte","KB","MB","GB"],speed:["km/h","mph","m/s"],time:["second","minute","hour","day"]};["fromUnit","toUnit"].forEach(s=>$(s).innerHTML=m[id].map(x=>`<option>${x}</option>`).join(""));if($("toUnit").options.length>1)$("toUnit").selectedIndex=1;}
 function v(id){return $(id)?$(id).value:""}function out(x){$("toolResult").textContent=String(x)}function closeTool(){$("toolModal").style.display="none"}function clearTool(){document.querySelectorAll("#toolBody input,#toolBody textarea").forEach(x=>x.value="");out("Your result will appear here.");}function copyResult(){navigator.clipboard?.writeText($("toolResult").textContent);}
 function runTool(){const id=currentTool[0],s=v("inputText"),a=Number(v("num1")),b=Number(v("num2")),c=Number(v("num3"));try{switch(id){
 case"word":out("Words: "+(s.trim()?s.trim().split(/\s+/).length:0));break;case"char":out("Characters: "+s.length+"\nWithout spaces: "+s.replace(/\s/g,"").length);break;case"case":out("UPPERCASE:\n"+s.toUpperCase()+"\n\nlowercase:\n"+s.toLowerCase()+"\n\nTitle Case:\n"+s.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase()));break;
