@@ -3,140 +3,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MyToolSphere offers free online tools for text, images, PDF, SEO, calculations and developers.">
+<meta name="description" content="MyToolSphere offers free online text, image, PDF, calculator, developer, SEO and converter tools.">
 <title>MyToolSphere - Free Online Tools</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f8ff;color:#17233b}
-header{background:#101d3a;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+body{font-family:Arial,sans-serif;background:#f5f8ff;color:#17233b;line-height:1.5}
+header{background:#101d3a;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
 .logo{font-size:25px;font-weight:bold;color:#55b7ff}
-nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:85px 20px 65px;background:linear-gradient(135deg,#10254d,#1767b8);color:white}
-.hero h1{font-size:42px;margin-bottom:18px}
-.hero p{font-size:17px;color:#d9eaff;margin-bottom:28px}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:76px 20px 60px;background:linear-gradient(135deg,#10254d,#1767b8);color:white}
+.hero h1{font-size:clamp(29px,5vw,42px);margin-bottom:14px}
+.hero p{font-size:17px;color:#d9eaff;margin-bottom:25px}
 .search{max-width:580px;margin:auto;display:flex;background:white;padding:7px;border-radius:10px}
-.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:15px}
-.search button{background:#1478e8;color:white;border:0;border-radius:7px;padding:12px 20px;cursor:pointer}
-.container{max-width:1150px;margin:auto;padding:55px 20px}
-h2{text-align:center;font-size:29px;margin-bottom:12px}
-.sub{text-align:center;color:#68758b;margin-bottom:35px}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.category{background:white;border:1px solid #e5eaf3;padding:25px;border-radius:13px;text-decoration:none;color:#17233b;transition:.2s}
-.category:hover{transform:translateY(-4px);box-shadow:0 8px 25px #17233b15}
-.category .emoji{font-size:30px;margin-bottom:12px}
-.category h3{margin-bottom:8px}
-.category p{font-size:14px;color:#718096;line-height:1.5}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin-top:30px}
-.tool{background:white;padding:20px;border:1px solid #e5eaf3;border-radius:10px}
-.tool h3{font-size:16px;margin-bottom:8px}
-.tool p{font-size:13px;color:#718096}
-.tool button{margin-top:14px;background:#e8f2ff;color:#1264c2;border:0;padding:9px 14px;border-radius:6px;cursor:pointer}
-.about{text-align:center;line-height:1.8;color:#64748b;max-width:750px;margin:20px auto}
-footer{text-align:center;background:#101d3a;color:#dce7f8;padding:30px 15px;font-size:14px}
-footer a{color:#8ccaff;text-decoration:none;margin:0 8px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:12px;font-size:15px}
+.search button,.primary{background:#1478e8;color:white;border:0;border-radius:7px;padding:11px 18px;cursor:pointer}
+.container{max-width:1150px;margin:auto;padding:48px 20px}
+h2{text-align:center;font-size:29px;margin-bottom:10px}
+.sub{text-align:center;color:#68758b;margin-bottom:30px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.category{background:white;border:1px solid #e5eaf3;padding:22px;border-radius:13px;text-decoration:none;color:#17233b;transition:.2s}
+.category:hover,.tool:hover{transform:translateY(-3px);box-shadow:0 8px 22px #17233b12}
+.emoji{font-size:29px;margin-bottom:9px}
+.category h3{margin-bottom:6px}.category p,.tool p{font-size:13px;color:#718096}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px}
+.tool{background:white;padding:19px;border:1px solid #e5eaf3;border-radius:10px;transition:.2s}
+.tool h3{font-size:16px;margin-bottom:7px}
+.tool button{margin-top:13px;background:#e8f2ff;color:#1264c2;border:0;padding:9px 14px;border-radius:6px;cursor:pointer;font-weight:bold}
+.tool button:hover{background:#d7eaff}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 25px}
+.filters button{border:1px solid #d8e1ef;background:#fff;padding:8px 13px;border-radius:20px;cursor:pointer;color:#33445f}
+.filters button.active{background:#1767b8;color:white;border-color:#1767b8}
 #noResults{text-align:center;color:#777;display:none;padding:25px}
-@media(max-width:600px){.hero h1{font-size:31px}nav a{margin-left:8px;font-size:12px}}
+.about{text-align:center;line-height:1.8;color:#64748b;max-width:750px;margin:20px auto}
+footer{text-align:center;background:#101d3a;color:#dce7f8;padding:28px 15px;font-size:14px}
+footer a{color:#8ccaff;text-decoration:none;margin:0 8px}
+.modal{display:none;position:fixed;inset:0;background:#07152dcc;z-index:10;padding:18px;overflow:auto}
+.modal-box{background:white;max-width:680px;margin:4vh auto;padding:24px;border-radius:14px;box-shadow:0 15px 50px #0003}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.close{border:0;background:#edf2f8;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
+.field{margin:13px 0}.field label{display:block;font-weight:bold;font-size:14px;margin-bottom:6px}
+.field textarea,.field input,.field select{width:100%;border:1px solid #cdd7e5;border-radius:8px;padding:11px;font:inherit}
+.field textarea{min-height:125px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.secondary{background:#edf2f8;color:#26364e;border:0;border-radius:7px;padding:10px 15px;cursor:pointer}
+.result{margin-top:17px;padding:14px;background:#f2f7ff;border:1px solid #dbe8fa;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:45px}
+.note{font-size:13px;color:#68758b;margin-top:9px}
+@media(max-width:600px){header{padding:16px 5%}nav a{margin-left:8px;font-size:12px}.hero{padding:58px 15px}.container{padding:38px 15px}.modal-box{padding:18px}}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">MyToolSphere</div>
-<nav>
-<a href="#">Home</a>
-<a href="#categories">Categories</a>
-<a href="#tools">Tools</a>
-<a href="#about">About</a>
-</nav>
+<nav><a href="#">Home</a><a href="#categories">Categories</a><a href="#tools">Tools</a><a href="#about">About</a></nav>
 </header>
 
 <section class="hero">
 <h1>All Your Online Tools in One Place</h1>
 <p>Free, fast and easy-to-use online tools for everyone.</p>
-<div class="search">
-<input id="searchInput" type="search" placeholder="Search for a tool...">
-<button onclick="searchTools()">Search</button>
-</div>
+<div class="search"><input id="searchInput" type="search" placeholder="Search for a tool..." onkeydown="if(event.key==='Enter')searchTools()"><button onclick="searchTools()">Search</button></div>
 </section>
 
 <section class="container" id="categories">
-<h2>Explore Categories</h2>
-<p class="sub">Find the right tools for your everyday tasks.</p>
-<div class="categories">
-<a class="category" href="#tools"><div class="emoji">📝</div><h3>Text Tools</h3><p>Count, convert and edit your text easily.</p></a>
-<a class="category" href="#tools"><div class="emoji">🖼️</div><h3>Image Tools</h3><p>Resize and optimize your images.</p></a>
-<a class="category" href="#tools"><div class="emoji">📄</div><h3>PDF Tools</h3><p>Manage and organize PDF documents.</p></a>
-<a class="category" href="#tools"><div class="emoji">🧮</div><h3>Calculators</h3><p>Useful calculators for daily needs.</p></a>
-<a class="category" href="#tools"><div class="emoji">💻</div><h3>Developer Tools</h3><p>Helpful tools for developers.</p></a>
-<a class="category" href="#tools"><div class="emoji">📈</div><h3>SEO Tools</h3><p>Tools to help improve your website.</p></a>
-<a class="category" href="#tools"><div class="emoji">🔄</div><h3>Converters</h3><p>Convert units and different formats.</p></a>
-</div>
+<h2>Explore Categories</h2><p class="sub">Find the right tools for your everyday tasks.</p>
+<div class="categories" id="categoryList"></div>
 </section>
 
 <section class="container" id="tools">
-<h2>Popular Tools</h2>
-<p class="sub">Your online productivity toolbox.</p>
-<div class="tools" id="toolList">
-<div class="tool"><h3>Word Counter</h3><p>Count words in your text.</p><button onclick="openWordCounter()">Open Tool</button></div>
-<div class="tool"><h3>Character Counter</h3><p>Count characters instantly.</p><button onclick="openWordCounter()">Open Tool</button></div>
-<div class="tool"><h3>Case Converter</h3><p>Convert text into uppercase or lowercase.</p><button onclick="openCaseConverter()">Open Tool</button></div>
-<div class="tool"><h3>Percentage Calculator</h3><p>Calculate percentages easily.</p><button onclick="openPercentage()">Open Tool</button></div>
-<div class="tool"><h3>Age Calculator</h3><p>Calculate your age from date of birth.</p><button onclick="openAge()">Open Tool</button></div>
-<div class="tool"><h3>JSON Formatter</h3><p>Format and validate JSON data.</p><button onclick="openJSON()">Open Tool</button></div>
-</div>
+<h2>Popular Tools</h2><p class="sub">Your online productivity toolbox.</p>
+<div class="filters" id="filters"></div>
+<div class="tools" id="toolList"></div>
 <p id="noResults">No matching tools found.</p>
 </section>
 
 <section class="container" id="about">
 <h2>About MyToolSphere</h2>
-<p class="about">MyToolSphere is your destination for simple and useful online tools. Our goal is to make everyday digital tasks easier with free, accessible and easy-to-use tools.</p>
+<p class="about">MyToolSphere is your destination for simple and useful online tools. Our goal is to make everyday digital tasks easier with free, accessible and easy-to-use tools. Most tools run directly in your browser.</p>
 </section>
-
 <footer>
 <p>© 2026 MyToolSphere. All rights reserved.</p>
-<p style="margin-top:12px"><a href="#about">About Us</a> | <a href="mailto:hello@mytoolsphere.com">Contact</a> | <a href="#">Privacy Policy</a> | <a href="#">Terms</a></p>
+<p style="margin-top:12px"><a href="#about">About Us</a> | <a href="mailto:hello@mytoolsphere.com">Contact</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms</a></p>
 </footer>
 
+<div class="modal" id="toolModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-box">
+<div class="modal-head"><h2 id="modalTitle" style="text-align:left;font-size:23px">Tool</h2><button class="close" onclick="closeTool()" aria-label="Close">×</button></div>
+<div id="toolBody"></div>
+<div class="result" id="toolResult">Your result will appear here.</div>
+<div class="actions"><button class="secondary" onclick="copyResult()">Copy Result</button><button class="secondary" onclick="clearTool()">Clear</button></div>
+<p class="note" id="toolNote"></p>
+</div></div>
+
 <script>
+const categories=[
+{name:"Text Tools",emoji:"📝",desc:"Count, convert and edit your text easily."},
+{name:"Image Tools",emoji:"🖼️",desc:"Resize, convert and adjust images in your browser."},
+{name:"PDF Tools",emoji:"📄",desc:"Create printable PDFs and inspect PDF files."},
+{name:"Calculators",emoji:"🧮",desc:"Useful calculators for everyday needs."},
+{name:"Developer Tools",emoji:"💻",desc:"Helpful tools for developers."},
+{name:"SEO Tools",emoji:"📈",desc:"Simple tools to prepare website content."},
+{name:"Converters",emoji:"🔄",desc:"Convert common units and formats."}
+];
+const tools=[
+["word","Word Counter","Text Tools","Count words in your text."],
+["char","Character Counter","Text Tools","Count characters with and without spaces."],
+["case","Case Converter","Text Tools","Convert text to upper, lower and title case."],
+["remove-space","Remove Extra Spaces","Text Tools","Clean extra spaces and blank lines."],
+["reverse","Reverse Text","Text Tools","Reverse the order of characters."],
+["sort-lines","Sort Text Lines","Text Tools","Sort lines alphabetically."],
+["unique-lines","Remove Duplicate Lines","Text Tools","Keep only unique lines."],
+["replace","Find and Replace Text","Text Tools","Replace a word or phrase."],
+["slug","URL Slug Generator","Text Tools","Create a clean URL slug."],
+["lorem","Lorem Ipsum Generator","Text Tools","Generate placeholder text."],
+
+["resize-image","Image Resizer","Image Tools","Resize an image by width and height."],
+["compress-image","Image Compressor","Image Tools","Reduce image file size using browser canvas."],
+["png-jpg","PNG to JPG Converter","Image Tools","Convert an image to JPG."],
+["jpg-png","JPG to PNG Converter","Image Tools","Convert an image to PNG."],
+["grayscale","Grayscale Image","Image Tools","Turn an image black and white."],
+["rotate-image","Rotate Image","Image Tools","Rotate an image by 90 degrees."],
+["flip-image","Flip Image","Image Tools","Flip an image horizontally."],
+["image-info","Image Information","Image Tools","View image dimensions and file size."],
+
+["image-pdf","Image to PDF (Print)","PDF Tools","Prepare an image for saving as PDF."],
+["text-pdf","Text to PDF (Print)","PDF Tools","Format text and print it to PDF."],
+["pdf-info","PDF File Information","PDF Tools","View the selected PDF file name and size."],
+["open-pdf","Open PDF","PDF Tools","Open a PDF in your browser."],
+["pdf-guide","PDF Merge and Split Guide","PDF Tools","See safe steps for merging or splitting PDFs."],
+
+["percentage","Percentage Calculator","Calculators","Find a percentage of a number."],
+["age","Age Calculator","Calculators","Calculate age from date of birth."],
+["bmi","BMI Calculator","Calculators","Calculate body mass index."],
+["discount","Discount Calculator","Calculators","Calculate sale price and savings."],
+["tip","Tip Calculator","Calculators","Calculate tip and total bill."],
+["loan","Loan Payment Calculator","Calculators","Estimate monthly loan payments."],
+["gst","GST Calculator","Calculators","Add or remove a tax percentage."],
+["date-diff","Date Difference Calculator","Calculators","Find days between two dates."],
+
+["json-format","JSON Formatter","Developer Tools","Format and validate JSON."],
+["json-minify","JSON Minifier","Developer Tools","Minify valid JSON."],
+["base64-encode","Base64 Encoder","Developer Tools","Encode text to Base64."],
+["base64-decode","Base64 Decoder","Developer Tools","Decode Base64 text."],
+["url-encode","URL Encoder","Developer Tools","Encode text for a URL."],
+["url-decode","URL Decoder","Developer Tools","Decode URL-encoded text."],
+["html-escape","HTML Escape Tool","Developer Tools","Escape special HTML characters."],
+["uuid","UUID Generator","Developer Tools","Generate random UUID values."],
+
+["title-check","SEO Title Length Checker","SEO Tools","Check the length of an SEO title."],
+["meta-check","Meta Description Checker","SEO Tools","Check the length of a meta description."],
+["keyword-density","Keyword Density Checker","SEO Tools","Estimate keyword frequency in text."],
+["robots","Robots.txt Generator","SEO Tools","Create a basic robots.txt file."],
+["meta-tags","Meta Tag Generator","SEO Tools","Generate basic HTML meta tags."],
+
+["length","Length Converter","Converters","Convert common length units."],
+["weight","Weight Converter","Converters","Convert common weight units."],
+["temperature","Temperature Converter","Converters","Convert Celsius, Fahrenheit and Kelvin."],
+["data","Data Storage Converter","Converters","Convert bytes, KB, MB and GB."],
+["speed","Speed Converter","Converters","Convert km/h, mph and m/s."],
+["time","Time Converter","Converters","Convert seconds, minutes and hours."]
+];
+let currentTool=null, currentFile=null;
+const $=id=>document.getElementById(id);
+function render(){
+ $("categoryList").innerHTML=categories.map(c=><a class="category" href="#tools" onclick="filterCategory(${JSON.stringify(c.name)})"><div class="emoji">${c.emoji}</div><h3>${c.name}</h3><p>${c.desc}</p></a>).join("");
+ $("filters").innerHTML=<button class="active" onclick="filterCategory('All',this)">All Tools</button>+categories.map(c=><button onclick="filterCategory(${JSON.stringify(c.name)},this)">${c.name}</button>).join("");
+ $("toolList").innerHTML=tools.map(t=><div class="tool" data-category="${t[2]}" data-search="${(t[1]+" "+t[2]+" "+t[3]).toLowerCase()}"><h3>${t[1]}</h3><p>${t[3]}</p><button onclick="openTool('${t[0]}')">Open Tool</button></div>).join("");
+}
+function filterCategory(cat,btn){
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ document.querySelectorAll(".tool").forEach(el=>el.style.display=(cat==="All"||el.dataset.category===cat)?"block":"none");
+ $("searchInput").value="";$("noResults").style.display="none";$("tools").scrollIntoView({behavior:"smooth"});
+}
 function searchTools(){
- const q=document.getElementById('searchInput').value.toLowerCase();
- let count=0;
- document.querySelectorAll('.tool').forEach(t=>{
- const match=t.innerText.toLowerCase().includes(q);
- t.style.display=match?'block':'none';
- if(match)count++;
- });
- document.getElementById('noResults').style.display=count?'none':'block';
- document.getElementById('tools').scrollIntoView({behavior:'smooth'});
+ const q=$("searchInput").value.trim().toLowerCase();let count=0;
+ document.querySelectorAll(".tool").forEach(el=>{let ok=el.dataset.search.includes(q);el.style.display=ok?"block":"none";if(ok)count++});
+ $("noResults").style.display=count?"none":"block";document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));$("tools").scrollIntoView({behavior:"smooth"});
 }
-function openWordCounter(){
- const text=prompt("Enter your text:");
- if(text!==null)alert("Words: "+(text.trim()?text.trim().split(/\s+/).length:0)+"\nCharacters: "+text.length);
+function field(label,id,placeholder="",type="text",value=""){return <div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" value="${value}"></div>}
+function area(label,id,placeholder="Enter text here..."){return <div class="field"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder}"></textarea></div>}
+function fileField(label="Choose a file",accept="/"){return <div class="field"><label for="fileInput">${label}</label><input id="fileInput" type="file" accept="${accept}" onchange="currentFile=this.files[0]"></div>}
+function openTool(id){
+ currentTool=tools.find(t=>t[0]===id);currentFile=null;$("modalTitle").textContent=currentTool[1];$("toolResult").textContent="Your result will appear here.";$("toolNote").textContent="Your input is processed in this browser for this tool.";
+ let b="";
+ if(["word","char","case","remove-space","reverse","sort-lines","unique-lines","slug","lorem","json-format","json-minify","base64-encode","base64-decode","url-encode","url-decode","html-escape","keyword-density","robots","meta-tags"].includes(id))b=area("Text","inputText");
+ if(id==="replace")b=area("Text","inputText")+field("Find","findText")+field("Replace with","replaceText");
+ if(["percentage"].includes(id))b=field("Number","num1","e.g. 250","number")+field("Percentage","num2","e.g. 15","number");
+ if(id==="age")b=field("Date of birth","date1","","date");
+ if(id==="bmi")b=field("Weight (kg)","num1","e.g. 70","number")+field("Height (cm)","num2","e.g. 175","number");
+ if(id==="discount")b=field("Original price","num1","","number")+field("Discount (%)","num2","","number");
+ if(id==="tip")b=field("Bill amount","num1","","number")+field("Tip (%)","num2","15","number")+field("Number of people","num3","1","number");
+ if(id==="loan")b=field("Loan amount","num1","","number")+field("Annual interest rate (%)","num2","","number")+field("Term (years)","num3","","number");
+ if(id==="gst")b=field("Amount","num1","","number")+field("Tax rate (%)","num2","18","number")+<div class="field"><label>Action</label><select id="choice"><option value="add">Add tax</option><option value="remove">Remove tax</option></select></div>;
+ if(id==="date-diff")b=field("Start date","date1","","date")+field("End date","date2","","date");
+ if(["title-check","meta-check"].includes(id))b=area("Text","inputText");
+ if(["length","weight","temperature","data","speed","time"].includes(id))b=field("Value","num1","Enter value","number")+<div class="field"><label>Convert from</label><select id="fromUnit"></select></div><div class="field"><label>Convert to</label><select id="toUnit"></select></div>;
+ if(["resize-image","compress-image","png-jpg","jpg-png","grayscale","rotate-image","flip-image","image-info","image-pdf"].includes(id))b=fileField("Choose an image","image/*");
+ if(id==="resize-image")b+=field("Width (px)","num1","e.g. 800","number")+field("Height (px)","num2","e.g. 600","number");
+ if(id==="compress-image")b+=field("Quality (1-100)","num1","80","number");
+ if(id==="rotate-image")b+=<div class="field"><label>Rotation</label><select id="choice"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>;
+ if(id==="flip-image")b+=<p class="note">The image will be flipped horizontally.</p>;
+ if(id==="text-pdf")b=area("Text to include in your PDF","inputText");
+ if(["pdf-info","open-pdf"].includes(id))b=fileField("Choose a PDF","application/pdf");
+ if(id==="pdf-guide")b=<p>For privacy, use a trusted PDF editor that works locally on your device. To merge: open the editor, choose Merge/Combine, select files in order, then save. To split: choose Split/Extract pages, select the page range, then save each output. Avoid uploading confidential documents to websites you do not trust.</p>;
+ if(id==="uuid")b=field("How many UUIDs?","num1","1","number");
+ if(id==="image-info")$("toolNote").textContent="Select an image to read its dimensions and file size.";
+ $("toolBody").innerHTML=b+<div class="actions"><button class="primary" onclick="runTool()">Run Tool</button></div>;
+ if(["length","weight","temperature","data","speed","time"].includes(id))setupUnits(id);
+ $("toolModal").style.display="block";document.body.style.overflow="hidden";
 }
-function openCaseConverter(){
- const text=prompt("Enter your text:");
- if(text!==null)alert("UPPERCASE:\n"+text.toUpperCase()+"\n\nlowercase:\n"+text.toLowerCase());
+function setupUnits(id){
+ const map={length:["meter","kilometer","centimeter","mile","foot","inch"],weight:["kilogram","gram","pound","ounce"],temperature:["Celsius","Fahrenheit","Kelvin"],data:["byte","KB","MB","GB"],speed:["km/h","mph","m/s"],time:["second","minute","hour","day"]};
+ let opts=map[id];$("toolBody").innerHTML=$("toolBody").innerHTML.replace('<select id="fromUnit"></select>','<select id="fromUnit">'+opts.map(x=><option>${x}</option>).join("")+'</select>').replace('<select id="toUnit"></select>','<select id="toUnit">'+opts.map(x=><option>${x}</option>).join("")+'</select>');
 }
-function openPercentage(){
- const a=parseFloat(prompt("Enter the number:"));
- const b=parseFloat(prompt("Enter the percentage:"));
- if(Number.isFinite(a)&&Number.isFinite(b))alert(b+"% of "+a+" = "+(a*b/100));
-}
-function openAge(){
- const dob=prompt("Enter date of birth (YYYY-MM-DD):");
- if(!dob)return;
- const d=new Date(dob),now=new Date();
- if(isNaN(d)||d>now){alert("Please enter a valid date.");return;}
- let age=now.getFullYear()-d.getFullYear();
- if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))age--;
- alert("Your age is "+age+" years.");
-}
-function openJSON(){
- const input=prompt("Paste JSON data:");
- if(input===null)return;
- try{alert(JSON.stringify(JSON.parse(input),null,2));}
- catch(e){alert("Invalid JSON: "+e.message);}
-}
-</script>
-</body>
-</html>
+function val(id){return $(id)?$(id).value:""}
+function out(s){$("toolResult").textContent=String(s)}
+function runTool(){
+ const id=currentTool[0],s=val("inputText"),a=Number(val("num1")),b=Number(val("num2")),c=Number(val("num3"));
+ try{
+ switch(id){
+ case"word":out("Words: "+(s.trim()?s.trim().split(/\s+/).length:0));break;
+ case"char":out("Characters (with spaces): "+s.length+"\nCharacters (without spaces): "+s.replace(/\s/g,"").length);break;
+ case"case":out("UPPERCASE:\n"+s.toUpperCase()+"\n\nlowercase:\n"+s.toLowerCase()+"\n\nTitle Case:\n"+s.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase()));break;
+ case"remove-space":out(s.replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim());break;
+ case"reverse":out([...s].reverse().join(""));break;
+ case"sort-lines":out(s.split(/\r?\n/).sort((x,y)=>x.localeCompare(y)).join("\n"));break;
+ case"unique-lines":out([...new Set(s.split(/\r?\n/))].join("\n"));break;
+ case"replace":out(s.split(val("findText")).join(val("replaceText")));break;
+ case"slug":out(s.toLowerCase().trim().replace(/[^a-z0-9\s-]/g,"").replace(/[\s-]+/g,"-").replace(/^-|-$/g,""));break;
+ case"lorem":out(("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ").repeat(Math.max(1,Math.min(30,a||3))).trim());break;
+ case"percentage":out(b+"% of "+a+" = "+(a*b/100));break;
+ case"age":{let d=new Date(val("date1")+"T00:00:00"),n=new Date();if(!val("date1")||isNaN(d)||d>n)throw Error("Enter a valid date of birth.");let y=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))y--;out("Your age is "+y+" years.");break}
+ case"bmi":if(a<=0||b<=0)throw Error("Enter a valid weight and height.");out("BMI: "+(a/((b/100)**2)).toFixed(1));break;
+ case"discount":out("Discount amount: "+(a*b/100).toFixed(2)+"\nFinal price: "+(a-a*b/100).toFixed(2));break;
+ case"tip":{let people=Math.max(1,c||1),tip=a*b/100;out("Tip: "+tip.toFixed(2)+"\nTotal: "+(a+tip).toFixed(2)+"\nPer person: "+((a+tip)/people).toFixed(2));break}
+ case"loan":{if(a<=0||c<=0||b<0)throw Error("Enter valid loan details.");let r=b/1200,n=c*12,p=r===0?a/n:a*r/(1-Math.pow(1+r,-n));out("Estimated monthly payment: "+p.toFixed(2)+"\nTotal repayment: "+(p*n).toFixed(2));break}
+ case"gst":{let rate=b/100;out(val("choice")==="remove"?"Before tax: "+(a/(1+rate)).toFixed(2)+"\nTax portion: "+(a-a/(1+rate)).toFixed(2):"Tax: "+(a*rate).toFixed(2)+"\nTotal including tax: "+(a*(1+rate)).toFixed(2));break}
+ case"date-diff":{let d1=new Date(val("date
