@@ -5,8 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Use free online tools for text, images, PDF tasks, calculations, SEO, developers and unit conversions. Fast, simple tools from MyToolSphere.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://mytoolsphere.com/">
-<meta name="theme-color" content="#101d3a">
+<script>
+(function () {
+  var url = window.location.origin + window.location.pathname;
+  if (!url.endsWith("/")) url += "/";
+
+  var canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = url;
+  document.head.appendChild(canonical);
+})();
+</script>
+ <meta name="theme-color" content="#101d3a">
 <title>MyToolSphere - Free Online Tools</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f5f8ff;color:#17233b;line-height:1.5}
